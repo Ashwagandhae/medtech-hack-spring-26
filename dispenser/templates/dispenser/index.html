@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PillPal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --green:       #58cc02;
+      --green-dark:  #4aab00;
+      --green-bg:    #d7f5a0;
+      --yellow:      #ffc800;
+      --yellow-dark: #e6b400;
+      --red:         #ff4b4b;
+      --red-dark:    #dd3333;
+      --blue:        #1cb0f6;
+      --blue-dark:   #0099dd;
+      --gray-light:  #f0f0f0;
+      --gray:        #afafaf;
+      --gray-dark:   #777;
+      --text:        #3c3c3c;
+      --card-shadow: 0 4px 0 rgba(0,0,0,.12);
+      --radius:      16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Nunito", sans-serif;
+      background: #f7f7f7;
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      padding: 0;
+      overflow-x: hidden;
+    }
+
+    /* ── Top bar ── */
+    .topbar {
+      max-width: 560px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 1.25rem 1.5rem .5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .logo { font-size: 1.5rem; font-weight: 900; color: var(--green); letter-spacing: -.5px; }
+    .logo span { color: var(--text); }
+    .status-dot {
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 0 3px var(--green-bg);
+      display: inline-block;
+      margin-right: 6px;
+    }
+    .status-label { font-size: .75rem; font-weight: 700; color: var(--gray-dark); }
+
+    /* ── Hero ── */
+    #hero {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 1rem 1rem 2rem;
+      min-height: 65vh;
+      position: relative;
+      z-index: 9100; /* always above any animation overlay */
+    }
+    .streak-meta {
+      font-size: .85rem;
+      font-weight: 800;
+      letter-spacing: .12rem;
+      color: var(--gray);
+      text-transform: uppercase;
+      margin-bottom: .5rem;
+    }
+    .streak-value {
+      font-size: clamp(8rem, 28vw, 16rem);
+      font-weight: 900;
+      color: var(--green);
+      line-height: 1;
+      transition: transform .15s, color .15s;
+    }
+    .streak-value.pop {
+      transform: scale(1.08);
+      color: var(--yellow);
+    }
+    @keyframes streak-morph {
+      0%   { transform: scale(1);    filter: blur(0px);  color: var(--green);  }
+      28%  { transform: scale(1.15); filter: blur(6px);  color: var(--yellow); }
+      55%  { transform: scale(.92);  filter: blur(2px);  color: var(--yellow); }
+      78%  { transform: scale(1.08); filter: blur(0px);  color: var(--green);  }
+      100% { transform: scale(1);    filter: blur(0px);  color: var(--green);  }
+    }
+    .streak-value.morphing {
+      animation: streak-morph .65s cubic-bezier(.34,1.56,.64,1) forwards;
+    }
+    .streak-sub {
+      font-size: .9rem;
+      font-weight: 700;
+      color: var(--gray);
+      margin-top: .5rem;
+    }
+
+    /* ── Tamagotchi creature ── */
+    #creature-wrap {
+      position: relative;
+      text-align: center;
+      margin-top: 1.5rem;
+      overflow: visible;
+    }
+    #creature {
+      font-size: 7rem;
+      display: block;
+      user-select: none;
+      cursor: default;
+      animation: creature-idle 2.4s ease-in-out infinite;
+    }
+    @keyframes creature-idle {
+      0%, 100% { transform: translateY(0)    rotate(-3deg); }
+      50%       { transform: translateY(-14px) rotate(3deg);  }
+    }
+    #pill-fly {
+      position: absolute;
+      top: -110px;
+      left: 50%;
+      font-size: 3.5rem;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateX(-50%);
+      z-index: 10;
+    }
+    @keyframes pill-drop {
+      0%   { opacity: 1;  transform: translateX(-50%) translateY(0)     scale(1.3); }
+      70%  { opacity: 1;  transform: translateX(-50%) translateY(95px)  scale(1);   }
+      90%  { opacity: .4; transform: translateX(-50%) translateY(115px) scale(.7);  }
+      100% { opacity: 0;  transform: translateX(-50%) translateY(125px) scale(0);   }
+    }
+    #pill-fly.flying {
+      opacity: 1;
+      animation: pill-drop 1.2s ease-in forwards;
+    }
+    @keyframes creature-dance {
+      0%   { transform: scale(1)    rotate(0deg)   translateY(0);     }
+      8%   { transform: scale(1.35) rotate(-18deg) translateY(-25px); }
+      18%  { transform: scale(1.15) rotate(18deg)  translateY(-35px); }
+      28%  { transform: scale(1.25) rotate(-12deg) translateY(-20px); }
+      38%  { transform: scale(1.05) rotate(12deg)  translateY(-30px); }
+      50%  { transform: scale(1.3)  rotate(-6deg)  translateY(-40px); }
+      62%  { transform: scale(1.1)  rotate(6deg)   translateY(-22px); }
+      74%  { transform: scale(1.2)  rotate(-9deg)  translateY(-14px); }
+      86%  { transform: scale(1.05) rotate(9deg)   translateY(-8px);  }
+      100% { transform: scale(1)    rotate(0deg)   translateY(0);     }
+    }
+    #creature-speech {
+      font-size: 1.6rem;
+      font-weight: 800;
+      min-height: 2.5rem;
+      margin-top: .5rem;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity .3s, transform .3s;
+    }
+    #creature-speech.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── Colored burst rings (replace single overlay) ── */
+    .burst-ring {
+      position: fixed;
+      inset: 0;
+      z-index: 9000;
+      pointer-events: none;
+      opacity: 0;
+      animation: ring-burst var(--ring-dur, 1.6s) ease-out forwards;
+    }
+    @keyframes ring-burst {
+      0%   { opacity: 0;   transform: scale(.04); }
+      10%  { opacity: 1;   transform: scale(1);   }
+      100% { opacity: 0;   transform: scale(3);   }
+    }
+
+    /* ── Confetti rain ── */
+    .confetti-piece {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9200;
+      border-radius: var(--br, 2px);
+      animation: confetti-fall var(--dur) ease-in forwards;
+    }
+    @keyframes confetti-fall {
+      0%   { opacity: 1; transform: translate(0, -10px)  rotate(var(--r0)); }
+      80%  { opacity: 1; }
+      100% { opacity: 0; transform: translate(var(--dx), 110vh) rotate(var(--r1)); }
+    }
+
+    /* ── Radiating burst dots ── */
+    .burst-dot {
+      position: fixed;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9200;
+      animation: dot-burst var(--dur) cubic-bezier(.2,.8,.3,1) forwards;
+    }
+    @keyframes dot-burst {
+      0%   { opacity: 1; transform: translate(0,0) scale(1); }
+      60%  { opacity: 1; }
+      100% { opacity: 0; transform: translate(var(--bx),var(--by)) scale(.15); }
+    }
+
+    /* ── Emoji sparkles ── */
+    .sparkle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9200;
+      animation: sparkle-float 2.4s ease-out forwards;
+    }
+    @keyframes sparkle-float {
+      0%   { opacity: 1; transform: translate(0,0) scale(1) rotate(0deg); }
+      100% { opacity: 0; transform: translate(var(--tx),var(--ty)) scale(.3) rotate(var(--tr)); }
+    }
+
+    /* ── Bottom info ── */
+    #bottom-info {
+      width: 100%;
+      max-width: 560px;
+      margin: 0 auto;
+      padding: 0 1rem 4rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    /* ── Cards ── */
+    .card {
+      width: 100%;
+      background: white;
+      border-radius: var(--radius);
+      box-shadow: var(--card-shadow);
+      padding: 1.25rem 1.5rem;
+    }
+    .card-title {
+      font-size: .7rem;
+      font-weight: 800;
+      letter-spacing: .12rem;
+      color: var(--gray);
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: .4rem;
+    }
+    .card-title-icon { font-size: 1rem; }
+
+    /* ── Info rows ── */
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: .5rem 0;
+      border-bottom: 2px solid var(--gray-light);
+      font-size: .82rem;
+    }
+    .info-row:last-child { border-bottom: none; }
+    .info-key { font-weight: 700; color: var(--gray-dark); }
+    .info-val { font-weight: 800; color: var(--text); font-size: .8rem; font-family: "Courier New", monospace; }
+
+    /* ── Schedule pills ── */
+    .schedule-pills { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .25rem; }
+    .pill-chip {
+      background: var(--green-bg);
+      color: var(--green-dark);
+      font-weight: 800;
+      font-size: .75rem;
+      padding: .3rem .75rem;
+      border-radius: 999px;
+    }
+
+    /* ── Event log ── */
+    .event-list { display: flex; flex-direction: column; gap: .5rem; }
+    .event-row {
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+      padding: .6rem .75rem;
+      border-radius: 10px;
+      background: var(--gray-light);
+      font-size: .78rem;
+      font-weight: 700;
+    }
+    .event-badge {
+      font-size: .65rem;
+      font-weight: 900;
+      letter-spacing: .05rem;
+      padding: .2rem .55rem;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .event-row.TAKEN  .event-badge { background: var(--green);  color: white; }
+    .event-row.MISSED .event-badge { background: var(--red);    color: white; }
+    .event-row.MANUAL .event-badge { background: var(--yellow); color: var(--text); }
+    .event-ts   { color: var(--gray); font-weight: 700; font-size: .72rem; flex-shrink: 0; }
+    .event-note { color: var(--gray-dark); font-weight: 600; flex: 1; }
+    .event-streak-num { font-weight: 900; color: var(--green-dark); font-size: .78rem; flex-shrink: 0; }
+    .event-streak-num.zero { color: var(--red); }
+    .no-events {
+      text-align: center;
+      padding: 1.5rem;
+      color: var(--gray);
+      font-weight: 700;
+      font-size: .9rem;
+    }
+
+    /* ── Footer ── */
+    .footer {
+      font-size: .65rem;
+      font-weight: 700;
+      color: var(--gray);
+      text-align: center;
+      margin-top: .5rem;
+    }
+
+    /* ── Debug corner (fixed bottom-left) ── */
+    #debug-corner {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      z-index: 9300;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    .debug-toggle {
+      font-size: .65rem;
+      font-weight: 800;
+      color: var(--gray);
+      background: white;
+      border: 2px solid var(--gray-light);
+      border-bottom: none;
+      border-radius: 0 8px 0 0;
+      padding: .3rem .7rem;
+      cursor: pointer;
+      user-select: none;
+      letter-spacing: .06rem;
+    }
+    .debug-toggle:hover { color: var(--text); background: var(--gray-light); }
+    #debug-panel {
+      display: none;
+      width: 320px;
+      max-height: 70vh;
+      overflow-y: auto;
+      background: #fff8e1;
+      border: 2px solid var(--yellow);
+      border-bottom: none;
+      border-left: none;
+      border-radius: 0 12px 0 0;
+      padding: 1rem 1.25rem 1.25rem;
+    }
+    #debug-panel.visible { display: block; }
+    #debug-panel .card-title { color: var(--yellow-dark); }
+    .btn-row { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: .75rem; }
+    .btn {
+      font-family: "Nunito", sans-serif;
+      font-size: .8rem;
+      font-weight: 800;
+      padding: .55rem 1rem;
+      border-radius: 10px;
+      border: none;
+      border-bottom: 4px solid transparent;
+      cursor: pointer;
+      transition: transform .08s, border-bottom-width .08s;
+      outline: none;
+    }
+    .btn:active { transform: translateY(2px); border-bottom-width: 2px; }
+    .btn-green  { background: var(--green);      border-bottom-color: var(--green-dark);  color: white; }
+    .btn-blue   { background: var(--blue);       border-bottom-color: var(--blue-dark);   color: white; }
+    .btn-red    { background: var(--red);        border-bottom-color: var(--red-dark);    color: white; }
+    .btn-yellow { background: var(--yellow);     border-bottom-color: var(--yellow-dark); color: var(--text); }
+    .btn-gray   { background: var(--gray-light); border-bottom-color: #ccc;               color: var(--text); }
+    .set-row { display: flex; gap: .5rem; align-items: center; margin-top: .25rem; }
+    .set-row input {
+      font-family: "Nunito", sans-serif;
+      font-size: .85rem;
+      font-weight: 800;
+      width: 5.5rem;
+      padding: .5rem .75rem;
+      border: 2px solid #e0e0e0;
+      border-radius: 10px;
+      outline: none;
+      color: var(--text);
+    }
+    .set-row input:focus { border-color: var(--blue); }
+    #debug-response {
+      margin-top: .75rem;
+      font-size: .7rem;
+      font-weight: 700;
+      color: var(--gray-dark);
+      font-family: "Courier New", monospace;
+      background: white;
+      border-radius: 8px;
+      padding: .4rem .6rem;
+      min-height: 1.5em;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top bar -->
+  <div class="topbar">
+    <div class="logo">Pill<span>Pal</span></div>
+    <div><span class="status-dot"></span><span class="status-label">ESP32 CONNECTED</span></div>
+  </div>
+
+  <!-- Hero: streak + creature -->
+  <section id="hero">
+    <div class="streak-meta">🔥 Day Streak</div>
+    <div id="streak-value" class="streak-value">{{ streak }}</div>
+    <div class="streak-sub">doses taken on time in a row</div>
+    <div id="creature-wrap">
+      <div id="pill-fly">💊</div>
+      <div id="creature">🐣</div>
+      <div id="creature-speech"></div>
+    </div>
+  </section>
+
+  <!-- Secondary info -->
+  <div id="bottom-info">
+
+    <div class="card">
+      <div class="card-title"><span class="card-title-icon">🖥️</span> System Info</div>
+      <div class="info-row">
+        <span class="info-key">Server time</span>
+        <span class="info-val">{{ server_time|date:"Y-m-d H:i:s" }}</span>
+      </div>
+      <div class="info-row">
+        <span class="info-key">Streak last updated</span>
+        <span class="info-val">{{ last_updated|date:"Y-m-d H:i:s" }}</span>
+      </div>
+      <div class="info-row">
+        <span class="info-key">Schedule</span>
+        <span>
+          {% if schedules %}
+            <div class="schedule-pills">
+              {% for s in schedules %}<span class="pill-chip">{{ s }}</span>{% endfor %}
+            </div>
+          {% else %}
+            <span class="info-val">none configured</span>
+          {% endif %}
+        </span>
+      </div>
+      <div class="info-row">
+        <span class="info-key">POST pill taken</span>
+        <span class="info-val">/api/pill-taken/</span>
+      </div>
+      <div class="info-row">
+        <span class="info-key">POST pill missed</span>
+        <span class="info-val">/api/pill-missed/</span>
+      </div>
+      <div class="info-row">
+        <span class="info-key">GET schedule</span>
+        <span class="info-val">/api/schedule/</span>
+      </div>
+      <div class="info-row">
+        <span class="info-key">GET status</span>
+        <span class="info-val">/api/status/</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="card-title-icon">📋</span> Event Log (last 20)</div>
+      <div class="event-list">
+        {% if events %}
+          {% for e in events %}
+            <div class="event-row {{ e.event_type }}">
+              <span class="event-badge">{{ e.event_type }}</span>
+              <span class="event-ts">{{ e.timestamp|date:"m/d H:i" }}</span>
+              <span class="event-note">{{ e.note|default:"—" }}</span>
+              <span class="event-streak-num {% if e.streak_at_event == 0 %}zero{% endif %}">
+                🔥{{ e.streak_at_event }}
+              </span>
+            </div>
+          {% endfor %}
+        {% else %}
+          <div class="no-events">No events yet — take your first pill! 💊</div>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="footer">PillPal v0.1 · Django + ESP32</div>
+
+  </div><!-- #bottom-info -->
+
+  <!-- Debug corner (fixed bottom-left) -->
+  <div id="debug-corner">
+    <div id="debug-panel">
+      <div class="card-title"><span class="card-title-icon">🛠️</span> Debug Panel</div>
+      <div class="btn-row">
+        <button class="btn btn-green"  onclick="dbg('/debug/increment/', 'POST')">+ Increment</button>
+        <button class="btn btn-gray"   onclick="dbg('/debug/decrement/', 'POST')">− Decrement</button>
+        <button class="btn btn-red"    onclick="dbg('/debug/reset/', 'POST')">Reset to 0</button>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-blue"   onclick="dbg('/debug/simulate-taken/', 'POST')">💊 Simulate TAKEN</button>
+        <button class="btn btn-red"    onclick="dbg('/debug/simulate-missed/', 'POST')">💀 Simulate MISSED</button>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-gray"   onclick="dbg('/debug/clear-log/', 'POST')">🗑️ Clear Log</button>
+      </div>
+      <div class="set-row">
+        <input type="number" id="set-value" min="0" placeholder="42" />
+        <button class="btn btn-yellow" onclick="dbgSet()">Set Streak</button>
+      </div>
+      <div id="debug-response"></div>
+    </div>
+    <div class="debug-toggle" id="debug-toggle" title="Ctrl+Shift+D">🛠 debug</div>
+  </div>
+
+  <script>
+    const panel  = document.getElementById("debug-panel");
+    const toggle = document.getElementById("debug-toggle");
+
+    if (localStorage.getItem("debugOpen") === "1") panel.classList.add("visible");
+
+    function togglePanel() {
+      panel.classList.toggle("visible");
+      localStorage.setItem("debugOpen", panel.classList.contains("visible") ? "1" : "0");
+    }
+    toggle.addEventListener("click", togglePanel);
+    document.addEventListener("keydown", e => {
+      if (e.ctrlKey && e.shiftKey && e.key === "D") togglePanel();
+    });
+
+    // ── Streak tracking ──
+    let _displayedStreak = parseInt(
+      document.getElementById("streak-value").textContent, 10
+    ) || 0;
+
+    function popStreak(value) {
+      const el     = document.getElementById("streak-value");
+      const newVal = parseInt(value, 10);
+      const oldVal = _displayedStreak;
+      _displayedStreak = newVal;
+
+      if (newVal > oldVal) {
+        _triggerIncreaseAnimation(el, oldVal, newVal);
+      } else {
+        el.textContent = value;
+        el.classList.add("pop");
+        setTimeout(() => el.classList.remove("pop"), 250);
+      }
+    }
+
+    // ── Creature & particle constants ──
+    const CREATURE_STATES = {
+      idle:   "🐣",
+      alert:  "😮",
+      eating: "😋",
+      happy:  ["🥳","😄","🎉","🥳","😄","🎊"],
+    };
+    const SPARKLE_POOL  = ["✨","⭐","🌟","💫","🎉","💥","🎊","🌈","🎆"];
+    const PARTY_COLORS  = ["#ffc800","#58cc02","#1cb0f6","#ff4b4b","#ff4b9d","#ff8c00","#a259ff","#00d4aa","#fff"];
+    const RING_SPECS    = [
+      { color: "rgba(255,200,0,.88)",  dur: "1.4s" },
+      { color: "rgba(28,176,246,.80)", dur: "1.6s" },
+      { color: "rgba(255,75,157,.78)", dur: "1.8s" },
+      { color: "rgba(88,204,2,.82)",   dur: "1.5s" },
+      { color: "rgba(162,89,255,.76)", dur: "1.7s" },
+    ];
+
+    function _spawnBurstRings() {
+      RING_SPECS.forEach(({ color, dur }, i) => {
+        setTimeout(() => {
+          const ring = document.createElement("div");
+          ring.className = "burst-ring";
+          ring.style.background = `radial-gradient(circle at center, ${color} 0%, transparent 68%)`;
+          ring.style.setProperty("--ring-dur", dur);
+          document.body.appendChild(ring);
+          setTimeout(() => ring.remove(), 2000);
+        }, i * 380);
+      });
+    }
+
+    function _spawnConfetti() {
+      for (let i = 0; i < 80; i++) {
+        setTimeout(() => {
+          const el = document.createElement("div");
+          el.className = "confetti-piece";
+          el.style.background = PARTY_COLORS[Math.floor(Math.random() * PARTY_COLORS.length)];
+          el.style.left   = (Math.random() * window.innerWidth) + "px";
+          el.style.top    = "-12px";
+          el.style.width  = (5 + Math.random() * 11) + "px";
+          el.style.height = (4 + Math.random() * 8)  + "px";
+          el.style.setProperty("--br", Math.random() > .45 ? "50%" : "2px");
+          el.style.setProperty("--dur", (2 + Math.random() * 3.5) + "s");
+          el.style.setProperty("--r0",  (Math.random() * 360) + "deg");
+          el.style.setProperty("--r1",  ((Math.random() - .5) * 1440) + "deg");
+          el.style.setProperty("--dx",  ((Math.random() - .5) * 220) + "px");
+          document.body.appendChild(el);
+          setTimeout(() => el.remove(), 6000);
+        }, i * 55);
+      }
+    }
+
+    function _spawnBurstDots() {
+      const cx = window.innerWidth  / 2;
+      const cy = window.innerHeight * .38;  // near the hero area
+      const n  = 40;
+      for (let i = 0; i < n; i++) {
+        const el    = document.createElement("div");
+        el.className = "burst-dot";
+        const angle = (i / n) * Math.PI * 2 + (Math.random() - .5) * .4;
+        const dist  = 100 + Math.random() * 420;
+        const size  = 7 + Math.random() * 20;
+        el.style.left   = cx + "px";
+        el.style.top    = cy + "px";
+        el.style.width  = size + "px";
+        el.style.height = size + "px";
+        el.style.background = PARTY_COLORS[Math.floor(Math.random() * PARTY_COLORS.length)];
+        el.style.setProperty("--bx",  (Math.cos(angle) * dist) + "px");
+        el.style.setProperty("--by",  (Math.sin(angle) * dist) + "px");
+        el.style.setProperty("--dur", (.5 + Math.random() * .9) + "s");
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 1600);
+      }
+    }
+
+    function _spawnSparkle() {
+      const s = document.createElement("div");
+      s.className = "sparkle";
+      s.textContent = SPARKLE_POOL[Math.floor(Math.random() * SPARKLE_POOL.length)];
+      s.style.left     = (Math.random() * window.innerWidth)  + "px";
+      s.style.top      = (Math.random() * window.innerHeight) + "px";
+      s.style.fontSize = (1.5 + Math.random() * 3) + "rem";
+      s.style.setProperty("--tx", ((Math.random() - .5) * 600) + "px");
+      s.style.setProperty("--ty", -(Math.random() * 500 + 60) + "px");
+      s.style.setProperty("--tr", ((Math.random() - .5) * 900) + "deg");
+      document.body.appendChild(s);
+      setTimeout(() => s.remove(), 2500);
+    }
+
+    function _triggerIncreaseAnimation(el, oldVal, newVal) {
+      // 5 sequential colored full-screen rings
+      _spawnBurstRings();
+
+      // Burst dots radiating from center
+      _spawnBurstDots();
+
+      // Confetti rain from top
+      _spawnConfetti();
+
+      // Emoji sparkles scattered across the whole screen (50, over 5 s)
+      for (let i = 0; i < 50; i++) setTimeout(_spawnSparkle, i * 100);
+
+      // Number morph + count-up
+      el.classList.remove("morphing");
+      void el.offsetWidth;
+      el.classList.add("morphing");
+      setTimeout(() => {
+        const t0 = performance.now();
+        const step = ts => {
+          const p = Math.min((ts - t0) / 420, 1);
+          const e = 1 - Math.pow(1 - p, 3);
+          el.textContent = Math.round(oldVal + (newVal - oldVal) * e);
+          p < 1 ? requestAnimationFrame(step) : (el.textContent = newVal);
+        };
+        requestAnimationFrame(step);
+      }, 180);
+      setTimeout(() => el.classList.remove("morphing"), 750);
+
+      // Creature sequence
+      const creature = document.getElementById("creature");
+      const pillFly  = document.getElementById("pill-fly");
+      const speech   = document.getElementById("creature-speech");
+      let   danceTimer = null;
+
+      // Phase 1 – alert (0 ms)
+      creature.style.animation = "none";
+      creature.textContent = CREATURE_STATES.alert;
+
+      // Phase 2 – pill flies down (200 ms)
+      setTimeout(() => {
+        pillFly.classList.remove("flying");
+        void pillFly.offsetWidth;
+        pillFly.classList.add("flying");
+      }, 200);
+
+      // Phase 3 – creature eats (1400 ms)
+      setTimeout(() => {
+        creature.textContent = CREATURE_STATES.eating;
+        pillFly.classList.remove("flying");
+        speech.textContent = "😋 yum!";
+        speech.classList.add("visible");
+      }, 1400);
+
+      // Phase 4 – happy dance (2600 ms)
+      setTimeout(() => {
+        creature.style.animation = "creature-dance 1.1s ease-in-out infinite";
+        speech.textContent = "🎉 +" + (newVal - oldVal) + " streak!";
+        let di = 0;
+        danceTimer = setInterval(() => {
+          di = (di + 1) % CREATURE_STATES.happy.length;
+          creature.textContent = CREATURE_STATES.happy[di];
+        }, 550);
+      }, 2600);
+
+      // Phase 5 – return to idle (8000 ms)
+      setTimeout(() => {
+        clearInterval(danceTimer);
+        creature.textContent = CREATURE_STATES.idle;
+        creature.style.animation = "";   // resumes CSS creature-idle
+        speech.textContent = "";
+        speech.classList.remove("visible");
+      }, 8000);
+    }
+
+    function setResponse(text) {
+      document.getElementById("debug-response").textContent = text;
+    }
+
+    async function dbg(url, method, body) {
+      try {
+        const opts = { method, headers: {} };
+        if (body) { opts.body = JSON.stringify(body); opts.headers["Content-Type"] = "application/json"; }
+        const res  = await fetch(url, opts);
+        const data = await res.json();
+        // For increases, wait for the full 8-second animation before reloading
+        let reloadDelay = 700;
+        if (data.streak !== undefined && parseInt(data.streak, 10) > _displayedStreak) {
+          reloadDelay = 8500;
+        }
+        if (data.streak !== undefined) popStreak(data.streak);
+        setResponse(JSON.stringify(data));
+        setTimeout(() => location.reload(), reloadDelay);
+      } catch (err) {
+        setResponse("error: " + err.message);
+      }
+    }
+
+    async function dbgSet() {
+      const val = parseInt(document.getElementById("set-value").value, 10);
+      if (isNaN(val)) { setResponse("enter a valid number"); return; }
+      await dbg("/debug/set/", "POST", { value: val });
+    }
+  </script>
+
+</body>
+</html>
