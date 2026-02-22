@@ -110,6 +110,203 @@
       margin-top: .5rem;
     }
 
+    /* ── Medication interval box ── */
+    #interval-box {
+      margin-top: 2rem;
+      width: min(340px, 90vw);
+      background: white;
+      border-radius: var(--radius);
+      box-shadow: var(--card-shadow);
+      overflow: hidden;
+      user-select: none;
+    }
+    #interval-box .interval-label {
+      display: block;
+      font-size: .65rem;
+      font-weight: 800;
+      letter-spacing: .12rem;
+      text-transform: uppercase;
+      color: white;
+      background: var(--green);
+      padding: .45rem 1rem;
+    }
+    .interval-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: .75rem;
+      padding: 1rem 1.25rem;
+    }
+    .interval-stepper {
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+    }
+    .interval-stepper button {
+      font-family: "Nunito", sans-serif;
+      font-size: 1.3rem;
+      font-weight: 900;
+      width: 2.4rem;
+      height: 2.4rem;
+      border-radius: 50%;
+      border: none;
+      border-bottom: 3px solid #ccc;
+      background: var(--gray-light);
+      color: var(--text);
+      cursor: pointer;
+      line-height: 1;
+      transition: transform .08s, border-bottom-width .08s;
+    }
+    .interval-stepper button:active { transform: translateY(2px); border-bottom-width: 1px; }
+    #interval-count {
+      font-size: 2.5rem;
+      font-weight: 900;
+      color: var(--green);
+      min-width: 2rem;
+      text-align: center;
+      line-height: 1;
+    }
+    .interval-times {
+      font-size: .85rem;
+      font-weight: 800;
+      color: var(--gray);
+    }
+    #interval-period {
+      font-family: "Nunito", sans-serif;
+      font-size: 1rem;
+      font-weight: 900;
+      color: var(--text);
+      background: var(--green-bg);
+      border: none;
+      border-bottom: 3px solid var(--green-dark);
+      border-radius: 10px;
+      padding: .4rem .75rem;
+      cursor: pointer;
+      outline: none;
+      appearance: none;
+      -webkit-appearance: none;
+    }
+    #interval-period:focus { box-shadow: 0 0 0 3px var(--green-bg); }
+    #interval-times-list {
+      display: flex;
+      flex-direction: column;
+      gap: .75rem;
+      padding: 0 1.25rem 1rem;
+    }
+    .dose-block {
+      display: flex;
+      flex-direction: column;
+      gap: .35rem;
+    }
+    .time-row {
+      display: flex;
+      align-items: center;
+      gap: .6rem;
+    }
+    .time-row-label {
+      font-size: .72rem;
+      font-weight: 800;
+      color: var(--gray);
+      min-width: 3.5rem;
+    }
+    .time-row input[type="time"] {
+      font-family: "Nunito", sans-serif;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text);
+      background: var(--gray-light);
+      border: none;
+      border-bottom: 3px solid #ccc;
+      border-radius: 10px;
+      padding: .35rem .65rem;
+      outline: none;
+      flex: 1;
+      cursor: pointer;
+    }
+    .time-row input[type="time"]:focus { border-bottom-color: var(--green); }
+    .day-toggles {
+      display: flex;
+      gap: .28rem;
+      padding-left: 4.1rem;
+    }
+    .day-btn {
+      font-family: "Nunito", sans-serif;
+      font-size: .7rem;
+      font-weight: 900;
+      width: 1.85rem;
+      height: 1.85rem;
+      border-radius: 50%;
+      border: none;
+      border-bottom: 2px solid #ccc;
+      background: var(--gray-light);
+      color: var(--gray-dark);
+      cursor: pointer;
+      transition: background .12s, color .12s;
+      line-height: 1;
+    }
+    .day-btn.active {
+      background: var(--green);
+      border-bottom-color: var(--green-dark);
+      color: white;
+    }
+
+    /* ── Schedule tabs ── */
+    #schedule-tabs {
+      display: flex;
+      align-items: center;
+      gap: .3rem;
+      padding: .55rem .75rem .4rem;
+      overflow-x: auto;
+      border-bottom: 2px solid var(--gray-light);
+      scrollbar-width: none;
+    }
+    #schedule-tabs::-webkit-scrollbar { display: none; }
+    .sched-tab {
+      display: flex;
+      align-items: center;
+      gap: .2rem;
+      padding: .3rem .65rem;
+      border-radius: 8px;
+      border: 2px solid transparent;
+      background: var(--gray-light);
+      font-family: "Nunito", sans-serif;
+      font-size: .72rem;
+      font-weight: 800;
+      color: var(--gray-dark);
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background .12s, color .12s;
+    }
+    .sched-tab.active { background: var(--green); color: white; }
+    .sched-tab-del {
+      font-size: .9rem;
+      line-height: 1;
+      background: none;
+      border: none;
+      color: inherit;
+      opacity: .55;
+      cursor: pointer;
+      padding: 0 0 0 .15rem;
+      margin: 0;
+    }
+    .sched-tab-del:hover { opacity: 1; }
+    .sched-tab-add {
+      flex-shrink: 0;
+      padding: .28rem .55rem;
+      border-radius: 8px;
+      border: 2px dashed var(--gray);
+      background: none;
+      font-family: "Nunito", sans-serif;
+      font-size: .9rem;
+      font-weight: 900;
+      color: var(--gray);
+      cursor: pointer;
+      line-height: 1;
+      transition: border-color .12s, color .12s;
+    }
+    .sched-tab-add:hover { border-color: var(--green); color: var(--green); }
+
     /* ── Tamagotchi creature ── */
     #creature-wrap {
       position: relative;
@@ -330,6 +527,44 @@
       margin-top: .5rem;
     }
 
+    /* ── Full-flow notification banner ── */
+    #flow-notification {
+      position: fixed;
+      top: -120px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--green);
+      color: white;
+      font-weight: 800;
+      font-size: 1rem;
+      padding: .9rem 2rem;
+      border-radius: 999px;
+      box-shadow: 0 8px 28px rgba(0,0,0,.18);
+      z-index: 9500;
+      transition: top .45s cubic-bezier(.34,1.56,.64,1);
+      white-space: nowrap;
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      gap: .6rem;
+    }
+    #flow-notification.visible { top: 1.25rem; }
+    @keyframes notif-pulse {
+      0%, 100% { box-shadow: 0 8px 28px rgba(88,204,2,.3); }
+      50%       { box-shadow: 0 8px 36px rgba(88,204,2,.65), 0 0 0 10px rgba(88,204,2,.12); }
+    }
+    #flow-notification.visible { top: 1.25rem; animation: notif-pulse 1.6s ease-in-out infinite; }
+
+    #flow-timer-badge {
+      background: rgba(0,0,0,.18);
+      border-radius: 999px;
+      padding: .15rem .55rem;
+      font-size: .8rem;
+      font-weight: 900;
+      min-width: 2.5rem;
+      text-align: center;
+    }
+
     /* ── Debug corner (fixed bottom-left) ── */
     #debug-corner {
       position: fixed;
@@ -418,18 +653,47 @@
   <!-- Top bar -->
   <div class="topbar">
     <div class="logo">Pill<span>Pal</span></div>
-    <div><span class="status-dot"></span><span class="status-label">ESP32 CONNECTED</span></div>
+    <div style="display:flex;flex-direction:column;align-items:flex-end;gap:.3rem">
+      <div><span class="status-dot"></span><span class="status-label">ESP32 CONNECTED</span></div>
+      <div><span class="status-dot" id="cap-dot"></span><span class="status-label" id="cap-label">CAP ON</span></div>
+    </div>
+  </div>
+
+  <!-- Full-flow pill reminder banner -->
+  <div id="flow-notification">
+    💊 Time to take your medication!
+    <span id="flow-timer-badge"></span>
   </div>
 
   <!-- Hero: streak + creature -->
   <section id="hero">
-    <div class="streak-meta">🔥 Day Streak</div>
+    <div class="streak-meta">💊 Pills Taken</div>
     <div id="streak-value" class="streak-value">{{ streak }}</div>
-    <div class="streak-sub">doses taken on time in a row</div>
+    <div class="streak-sub">pills taken total</div>
+
     <div id="creature-wrap">
       <div id="pill-fly">💊</div>
       <div id="creature">🐣</div>
       <div id="creature-speech"></div>
+    </div>
+
+    <div id="interval-box">
+      <div id="schedule-tabs"></div>
+      <div class="interval-label" id="schedule-name-label">medication schedule</div>
+      <div class="interval-controls">
+        <div class="interval-stepper">
+          <button onclick="changeInterval(-1)">−</button>
+          <span id="interval-count">1</span>
+          <button onclick="changeInterval(1)">+</button>
+        </div>
+        <span class="interval-times">times per</span>
+        <select id="interval-period" onchange="onPeriodChange()">
+          <option>day</option>
+          <option>week</option>
+          <option>month</option>
+        </select>
+      </div>
+      <div id="interval-times-list"></div>
     </div>
   </section>
 
@@ -515,12 +779,41 @@
       </div>
       <div class="btn-row">
         <button class="btn btn-gray"   onclick="dbg('/debug/clear-log/', 'POST')">🗑️ Clear Log</button>
+        <button class="btn btn-gray"   onclick="toggleFullscreen()">⛶ Fullscreen</button>
       </div>
       <div class="set-row">
         <input type="number" id="set-value" min="0" placeholder="42" />
         <button class="btn btn-yellow" onclick="dbgSet()">Set Streak</button>
       </div>
       <div id="debug-response"></div>
+
+      <div class="card-title" style="margin-top:.75rem"><span class="card-title-icon">📳</span> Vibrate ESP32</div>
+      <div class="btn-row">
+        <button class="btn btn-blue" onclick="quickVibrate(200, 80)">0.2s</button>
+        <button class="btn btn-blue" onclick="quickVibrate(500, 80)">0.5s</button>
+        <button class="btn btn-blue" onclick="quickVibrate(1000, 80)">1s</button>
+        <button class="btn btn-blue" onclick="quickVibrate(2000, 80)">2s</button>
+      </div>
+      <div class="set-row">
+        <input type="number" id="vib-dur"       min="50" max="5000" value="500"  style="width:5rem" title="Duration (ms)" />
+        <input type="number" id="vib-intensity" min="0"  max="100"  value="80"   style="width:4rem" title="Intensity (0-100)" />
+        <button class="btn btn-blue" onclick="sendVibrate()">Custom</button>
+      </div>
+      <div style="font-size:.65rem;color:var(--gray);margin-top:.3rem">ms &nbsp;·&nbsp; intensity (0–100)</div>
+
+      <div class="card-title" style="margin-top:.75rem"><span class="card-title-icon">🔩</span> Cap Sensor</div>
+      <div id="cap-state-debug" style="font-size:.75rem;font-weight:800;color:var(--green);margin-bottom:.4rem">● CAP ON</div>
+      <div class="btn-row">
+        <button class="btn btn-green" onclick="simulateCap(true)">Cap ON</button>
+        <button class="btn btn-red"   onclick="simulateCap(false)">Cap OFF</button>
+      </div>
+
+      <div class="card-title" style="margin-top:.75rem"><span class="card-title-icon">🎬</span> Full Flow</div>
+      <button id="flow-btn" class="btn btn-yellow" onclick="runFullFlow()" style="width:100%;margin-bottom:.4rem">▶ Start Pill Reminder</button>
+      <div style="font-size:.65rem;color:var(--gray);line-height:1.4">
+        Notifies → vibrates bottle → waits for cap removal → increments streak.<br>
+        Tap again or wait 90 s to cancel.
+      </div>
     </div>
     <div class="debug-toggle" id="debug-toggle" title="Ctrl+Shift+D">🛠 debug</div>
   </div>
@@ -750,6 +1043,417 @@
       const val = parseInt(document.getElementById("set-value").value, 10);
       if (isNaN(val)) { setResponse("enter a valid number"); return; }
       await dbg("/debug/set/", "POST", { value: val });
+    }
+
+    // ── Medication interval – multiple schedules, persisted in localStorage ──
+    const SCHEDULES_KEY = "pillpal_schedules";
+    const DAY_LABELS    = ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+    const TIME_DEFAULTS = ["08:00","12:00","18:00","21:00","06:00","10:00","14:00","20:00"];
+    const ORDINALS      = ["1st","2nd","3rd","4th","5th","6th","7th","8th"];
+
+    let _state = null;  // { schedules: [...], activeId: "..." }
+
+    function genId() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+
+    function _activeSchedule() {
+      return _state.schedules.find(s => s.id === _state.activeId) || _state.schedules[0];
+    }
+
+    function _readCurrentDoses() {
+      return [...document.querySelectorAll(".dose-block")].map(block => ({
+        time: block.querySelector("input[type='time']").value,
+        days: [...block.querySelectorAll(".day-btn.active")].map(b => +b.dataset.day),
+      }));
+    }
+
+    function _saveCurrentDomToState() {
+      const sched = _activeSchedule();
+      if (!sched) return;
+      sched.count  = parseInt(document.getElementById("interval-count").textContent, 10) || 1;
+      sched.period = document.getElementById("interval-period").value;
+      sched.doses  = _readCurrentDoses();
+    }
+
+    function _loadState() {
+      try {
+        const raw = localStorage.getItem(SCHEDULES_KEY);
+        if (raw) { _state = JSON.parse(raw); return; }
+      } catch (_) {}
+      // Migrate from old single-schedule format
+      let old;
+      try { old = JSON.parse(localStorage.getItem("pillpal_interval")); } catch (_) {}
+      const id = genId();
+      _state = {
+        schedules: [{
+          id,
+          name: "My Medication",
+          count:  old?.count  ?? 1,
+          period: old?.period ?? "day",
+          doses:  old?.doses  ?? (old?.times ?? []).map(t => ({ time: t, days: [0,1,2,3,4,5,6] })),
+        }],
+        activeId: id,
+      };
+    }
+
+    function _persist() {
+      localStorage.setItem(SCHEDULES_KEY, JSON.stringify(_state));
+    }
+
+    function renderTabs() {
+      const container = document.getElementById("schedule-tabs");
+      container.innerHTML = "";
+      const multi = _state.schedules.length > 1;
+
+      _state.schedules.forEach(sched => {
+        const tab = document.createElement("button");
+        tab.className = "sched-tab" + (sched.id === _state.activeId ? " active" : "");
+        tab.title = sched.id === _state.activeId ? "Double-click to rename" : sched.name;
+
+        const nameSpan = document.createElement("span");
+        nameSpan.textContent = sched.name;
+        tab.appendChild(nameSpan);
+
+        if (multi) {
+          const del = document.createElement("button");
+          del.className = "sched-tab-del";
+          del.textContent = "×";
+          del.title = "Delete schedule";
+          del.addEventListener("click", e => { e.stopPropagation(); deleteSchedule(sched.id); });
+          tab.appendChild(del);
+        }
+
+        tab.addEventListener("click", () => switchSchedule(sched.id));
+        tab.addEventListener("dblclick", e => { e.stopPropagation(); startRename(sched.id, nameSpan); });
+        container.appendChild(tab);
+      });
+
+      const addBtn = document.createElement("button");
+      addBtn.className = "sched-tab-add";
+      addBtn.textContent = "+";
+      addBtn.title = "Add new schedule";
+      addBtn.addEventListener("click", addSchedule);
+      container.appendChild(addBtn);
+
+      // Reflect active schedule name in the green label bar
+      document.getElementById("schedule-name-label").textContent =
+        _activeSchedule()?.name ?? "medication schedule";
+    }
+
+    function renderIntervalContent(sched) {
+      document.getElementById("interval-count").textContent = sched.count;
+      const sel = document.getElementById("interval-period");
+      [...sel.options].forEach(o => { o.selected = (o.value === sched.period); });
+      renderDoses(sched.count, sched.period, sched.doses);
+    }
+
+    function switchSchedule(id) {
+      if (id === _state.activeId) return;
+      _saveCurrentDomToState();
+      _state.activeId = id;
+      _persist();
+      renderTabs();
+      renderIntervalContent(_activeSchedule());
+    }
+
+    function addSchedule() {
+      _saveCurrentDomToState();
+      const id = genId();
+      _state.schedules.push({ id, name: "New Schedule", count: 1, period: "day", doses: [] });
+      _state.activeId = id;
+      _persist();
+      renderTabs();
+      renderIntervalContent(_activeSchedule());
+      // Immediately open rename so user can give it a name
+      const tabs = document.querySelectorAll(".sched-tab");
+      const lastTab = tabs[tabs.length - 1];
+      if (lastTab) startRename(id, lastTab.querySelector("span"));
+    }
+
+    function deleteSchedule(id) {
+      if (_state.schedules.length <= 1) return;
+      if (_state.activeId === id) _saveCurrentDomToState();
+      _state.schedules = _state.schedules.filter(s => s.id !== id);
+      if (_state.activeId === id) _state.activeId = _state.schedules[0].id;
+      _persist();
+      renderTabs();
+      renderIntervalContent(_activeSchedule());
+    }
+
+    function startRename(id, nameSpan) {
+      const sched = _state.schedules.find(s => s.id === id);
+      if (!sched) return;
+      const inp = document.createElement("input");
+      inp.value = sched.name;
+      inp.style.cssText = "font:inherit;background:transparent;border:none;outline:none;" +
+                          "color:inherit;width:" + Math.max(60, sched.name.length * 8) + "px;max-width:140px;";
+      nameSpan.replaceWith(inp);
+      inp.focus(); inp.select();
+      const commit = () => {
+        sched.name = inp.value.trim() || sched.name;
+        _persist();
+        renderTabs();
+      };
+      inp.addEventListener("blur", commit);
+      inp.addEventListener("keydown", e => {
+        if (e.key === "Enter")  inp.blur();
+        if (e.key === "Escape") { inp.value = sched.name; inp.blur(); }
+      });
+    }
+
+    function saveInterval() {
+      _saveCurrentDomToState();
+      _persist();
+    }
+
+    function changeInterval(delta) {
+      const el    = document.getElementById("interval-count");
+      const count = Math.max(1, parseInt(el.textContent) + delta);
+      el.textContent = count;
+      renderDoses(count, document.getElementById("interval-period").value, _readCurrentDoses());
+      saveInterval();
+    }
+
+    function onPeriodChange() {
+      const count  = parseInt(document.getElementById("interval-count").textContent, 10);
+      const period = document.getElementById("interval-period").value;
+      renderDoses(count, period, _readCurrentDoses());
+      saveInterval();
+    }
+
+    function renderDoses(count, period, existingDoses) {
+      const list = document.getElementById("interval-times-list");
+      list.innerHTML = "";
+      const isWeek = period === "week";
+
+      for (let i = 0; i < count; i++) {
+        const dose = existingDoses[i] ?? {};
+
+        const block = document.createElement("div");
+        block.className = "dose-block";
+
+        const row = document.createElement("div");
+        row.className = "time-row";
+        const label = document.createElement("span");
+        label.className = "time-row-label";
+        label.textContent = (ORDINALS[i] ?? `${i+1}th`) + " dose";
+        const input = document.createElement("input");
+        input.type  = "time";
+        input.value = dose.time || TIME_DEFAULTS[i] || "08:00";
+        input.addEventListener("change", saveInterval);
+        row.appendChild(label);
+        row.appendChild(input);
+        block.appendChild(row);
+
+        if (isWeek) {
+          const activeDays = dose.days ?? [0,1,2,3,4,5,6];
+          const dayRow = document.createElement("div");
+          dayRow.className = "day-toggles";
+          DAY_LABELS.forEach((name, d) => {
+            const btn = document.createElement("button");
+            btn.className = "day-btn" + (activeDays.includes(d) ? " active" : "");
+            btn.textContent = name[0];
+            btn.title = name;
+            btn.dataset.day = d;
+            btn.addEventListener("click", () => { btn.classList.toggle("active"); saveInterval(); });
+            dayRow.appendChild(btn);
+          });
+          block.appendChild(dayRow);
+        }
+
+        list.appendChild(block);
+      }
+    }
+
+    _loadState();
+    renderTabs();
+    renderIntervalContent(_activeSchedule());
+
+    function toggleFullscreen() {
+      const el = document.documentElement;
+      const req = el.requestFullscreen || el.webkitRequestFullscreen || el.mozRequestFullScreen;
+      const exit = document.exitFullscreen || document.webkitExitFullscreen || document.mozCancelFullScreen;
+      if (!document.fullscreenElement && !document.webkitFullscreenElement) {
+        req.call(el);
+      } else {
+        exit.call(document);
+      }
+    }
+
+    // ── Cap display ──
+    function updateCapDisplay(attached) {
+      const dot   = document.getElementById("cap-dot");
+      const label = document.getElementById("cap-label");
+      const dbg   = document.getElementById("cap-state-debug");
+      if (attached) {
+        dot.style.background = "var(--green)";
+        dot.style.boxShadow  = "0 0 0 3px var(--green-bg)";
+        label.textContent    = "CAP ON";
+        if (dbg) { dbg.style.color = "var(--green)"; dbg.textContent = "● CAP ON"; }
+      } else {
+        dot.style.background = "var(--red)";
+        dot.style.boxShadow  = "0 0 0 3px #ffd0d0";
+        label.textContent    = "CAP OFF";
+        if (dbg) { dbg.style.color = "var(--red)"; dbg.textContent = "● CAP OFF"; }
+      }
+    }
+
+    async function simulateCap(attached) {
+      try {
+        const res  = await fetch(attached ? "/debug/cap-on/" : "/debug/cap-off/", { method: "POST" });
+        const data = await res.json();
+        updateCapDisplay(data.cap_attached);
+        setResponse(JSON.stringify(data));
+      } catch (err) {
+        setResponse("error: " + err.message);
+      }
+    }
+
+    // ── Poll /api/status/ every second; trigger animation on any external change ──
+    (async function pollStreak() {
+      while (true) {
+        await new Promise(r => setTimeout(r, 1000));
+        try {
+          const res  = await fetch("/api/status/");
+          const data = await res.json();
+          const live = parseInt(data.streak, 10);
+          if (live !== _displayedStreak) popStreak(live);
+          if (data.cap_attached !== undefined) updateCapDisplay(data.cap_attached);
+        } catch (_) { /* ignore network blips */ }
+      }
+    })();
+
+    async function quickVibrate(duration_ms, intensity) {
+      document.getElementById("vib-dur").value = duration_ms;
+      document.getElementById("vib-intensity").value = intensity;
+      await sendVibrate();
+    }
+
+    async function sendVibrate() {
+      const dur = parseInt(document.getElementById("vib-dur").value, 10);
+      const pct = parseInt(document.getElementById("vib-intensity").value, 10);
+      if (isNaN(dur) || isNaN(pct)) { setResponse("enter valid vibration params"); return; }
+      try {
+        const res  = await fetch("/api/vibrate/", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ duration_ms: dur, intensity: pct }),
+        });
+        const data = await res.json();
+        setResponse("vibrate queued: " + JSON.stringify(data));
+      } catch (err) {
+        setResponse("error: " + err.message);
+      }
+    }
+    // ── Full orchestrated pill-reminder flow ──────────────────────────────────
+    const FLOW_TIMEOUT_S  = 90;   // cancel if cap not removed within this many seconds
+    const VIB_DURATION_MS = 1500; // length of each vibration burst
+    const VIB_REPEAT_MS   = 1200; // re-queue interval (slightly shorter so there's no gap)
+
+    let _flowActive    = false;
+    let _flowPollTimer = null;
+    let _flowVibTimer  = null;
+
+    function _flowBtn() { return document.getElementById("flow-btn"); }
+    function _flowNotif() { return document.getElementById("flow-notification"); }
+    function _flowTimerBadge() { return document.getElementById("flow-timer-badge"); }
+
+    function _setFlowBtnState(running) {
+      const btn = _flowBtn();
+      if (running) {
+        btn.textContent = "⏹ Cancel";
+        btn.classList.replace("btn-yellow", "btn-red");
+      } else {
+        btn.textContent = "▶ Start Pill Reminder";
+        btn.classList.replace("btn-red", "btn-yellow");
+      }
+    }
+
+    function _showFlowBanner(show) {
+      _flowNotif().classList.toggle("visible", show);
+      if (!show) _flowTimerBadge().textContent = "";
+    }
+
+    async function _queueVibration() {
+      if (!_flowActive) return;
+      try {
+        await fetch("/api/vibrate/", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ duration_ms: VIB_DURATION_MS, intensity: 80 }),
+        });
+      } catch (_) { /* non-fatal */ }
+    }
+
+    async function _stopVibration() {
+      try {
+        await fetch("/api/vibrate/", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ duration_ms: 1, intensity: 0 }),
+        });
+      } catch (_) { /* non-fatal */ }
+    }
+
+    async function runFullFlow() {
+      if (_flowActive) { cancelFlow(); return; }
+
+      _flowActive = true;
+      _setFlowBtnState(true);
+      _showFlowBanner(true);
+      setResponse("Step 1/3 — Notifying. Remove the cap when ready.");
+
+      // Step 2: vibrate immediately, then keep re-queuing
+      await _queueVibration();
+      _flowVibTimer = setInterval(_queueVibration, VIB_REPEAT_MS);
+
+      // Step 3: poll for cap removal
+      let elapsed = 0;
+      _flowPollTimer = setInterval(async () => {
+        if (!_flowActive) return;
+
+        elapsed++;
+        const remaining = FLOW_TIMEOUT_S - elapsed;
+        _flowTimerBadge().textContent = remaining + "s";
+        setResponse(`Step 2/3 — Waiting for cap removal… (${remaining}s left)`);
+
+        if (elapsed >= FLOW_TIMEOUT_S) {
+          setResponse("⏰ Timed out — no cap removal detected. Flow cancelled.");
+          cancelFlow();
+          return;
+        }
+
+        try {
+          const data = await (await fetch("/api/status/")).json();
+          if (data.cap_attached === false) {
+            // Step 4: cap is off — stop vibrating immediately, record pill taken
+            _stopFlowTimers();
+            await _stopVibration();
+            setResponse("Step 3/3 — Cap removed! Saving…");
+            const d = await (await fetch("/api/pill-taken/", { method: "POST" })).json();
+            popStreak(d.streak);
+            _showFlowBanner(false);
+            _flowActive = false;
+            _setFlowBtnState(false);
+            setResponse(`✅ Done! Streak → ${d.streak}`);
+          }
+        } catch (err) {
+          setResponse("error: " + err.message);
+        }
+      }, 1000);
+    }
+
+    function _stopFlowTimers() {
+      clearInterval(_flowVibTimer);  _flowVibTimer  = null;
+      clearInterval(_flowPollTimer); _flowPollTimer = null;
+    }
+
+    function cancelFlow() {
+      _flowActive = false;
+      _stopFlowTimers();
+      _stopVibration();  // fire-and-forget
+      _showFlowBanner(false);
+      _setFlowBtnState(false);
+      setResponse("Flow cancelled.");
     }
   </script>
 

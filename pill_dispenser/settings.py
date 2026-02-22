@@ -13,7 +13,7 @@ INSTALLED_APPS = [
     "django.contrib.contenttypes",
     "django.contrib.staticfiles",
     "corsheaders",
-    "dispenser",
+    "dispenser.apps.DispenserConfig",
 ]
 
 MIDDLEWARE = [

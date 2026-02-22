@@ -4,7 +4,8 @@ from django.utils import timezone
 
 class StreakTracker(models.Model):
     """Singleton-style model — only one row should exist (pk=1)."""
-    streak = models.IntegerField(default=0)
+    streak       = models.IntegerField(default=0)
+    cap_attached = models.BooleanField(default=True)
     last_updated = models.DateTimeField(auto_now=True)
 
     def __str__(self):
@@ -12,7 +13,7 @@ class StreakTracker(models.Model):
 
     @classmethod
     def get(cls):
-        obj, _ = cls.objects.get_or_create(pk=1, defaults={"streak": 0})
+        obj, _ = cls.objects.get_or_create(pk=1, defaults={"streak": 0, "cap_attached": True})
         return obj
 
 
@@ -48,3 +49,16 @@ class PillEvent(models.Model):
 
     def __str__(self):
         return f"{self.event_type} @ {self.timestamp:%Y-%m-%d %H:%M} (streak={self.streak_at_event})"
+
+
+class PendingVibration(models.Model):
+    """Vibration commands queued by the web UI and consumed by ble_bridge.py."""
+    duration_ms = models.IntegerField(default=500)
+    intensity   = models.IntegerField(default=80)  # 0–100
+    created_at  = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["created_at"]
+
+    def __str__(self):
+        return f"Vibrate {self.duration_ms}ms @ {self.intensity}%"

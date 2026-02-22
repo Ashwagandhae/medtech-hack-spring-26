@@ -5,7 +5,7 @@ from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.http import require_POST, require_GET
 from django.utils import timezone
 
-from .models import StreakTracker, PillEvent, PillSchedule
+from .models import StreakTracker, PillEvent, PillSchedule, PendingVibration
 
 
 # ---------------------------------------------------------------------------
@@ -75,6 +75,7 @@ def api_status(request):
     tracker = StreakTracker.get()
     return JsonResponse({
         "streak": tracker.streak,
+        "cap_attached": tracker.cap_attached,
         "last_updated": tracker.last_updated.isoformat(),
         "server_time": timezone.now().isoformat(),
     })
@@ -177,7 +178,59 @@ def debug_simulate_missed(request):
 
 @csrf_exempt
 @require_POST
+def debug_cap_on(request):
+    """Simulate cap attached (for testing without real sensor)."""
+    tracker = StreakTracker.get()
+    tracker.cap_attached = True
+    tracker.save(update_fields=["cap_attached"])
+    return JsonResponse({"cap_attached": True})
+
+
+@csrf_exempt
+@require_POST
+def debug_cap_off(request):
+    """Simulate cap removed (for testing without real sensor)."""
+    tracker = StreakTracker.get()
+    tracker.cap_attached = False
+    tracker.save(update_fields=["cap_attached"])
+    return JsonResponse({"cap_attached": False})
+
+
+@csrf_exempt
+@require_POST
 def debug_clear_log(request):
     """Wipe the event log."""
     PillEvent.objects.all().delete()
     return JsonResponse({"status": "cleared"})
+
+
+# ---------------------------------------------------------------------------
+# Vibration API (used by debug panel UI + consumed by ble_bridge.py)
+# ---------------------------------------------------------------------------
+
+@csrf_exempt
+@require_POST
+def api_vibrate(request):
+    """Queue a vibration command. Body: {"duration_ms": int, "intensity": int}"""
+    try:
+        data = json.loads(request.body)
+    except json.JSONDecodeError:
+        return JsonResponse({"error": "invalid JSON"}, status=400)
+    PendingVibration.objects.create(
+        duration_ms=int(data.get("duration_ms", 500)),
+        intensity=max(0, min(100, int(data.get("intensity", 80)))),
+    )
+    return JsonResponse({"status": "queued"})
+
+
+@csrf_exempt
+def api_vibrate_next(request):
+    """Consume the next pending vibration command (called by ble_bridge.py).
+    Returns 200 + JSON when a command exists, 204 when the queue is empty.
+    """
+    cmd = PendingVibration.objects.first()
+    if cmd is None:
+        return JsonResponse({}, status=204)
+    data = {"duration_ms": cmd.duration_ms, "intensity": cmd.intensity}
+    cmd.delete()
+    return JsonResponse(data)
